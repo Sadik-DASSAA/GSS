@@ -1,0 +1,54 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Reservation>
+@{
+    ViewData["Title"] = "Mon Historique";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📜 Mon Historique</h2>
+        <a asp-action="Index" class="btn btn-outline-dark btn-sm">Retour Profil</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Date Réservation</th>
+                            <th>Cours</th>
+                            <th>Coach</th>
+                            <th>Présence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">@item.DateReservation.ToString("dd/MM/yyyy")</td>
+                                <td class="fw-bold">@item.IdSeanceNavigation?.IdActiviteNavigation?.NomActivite</td>
+                                <td>@item.IdSeanceNavigation?.IdCoachNavigation?.Nom</td>
+                                <td>
+                                    @if (item.EstPresent == true)
+                                    {
+                                        <span class="badge bg-success rounded-pill">Présent</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary rounded-pill">Inscrit</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (!Model.Any())
+                {
+                    <div class="p-4 text-center text-muted">
+                        Vous n'avez pas encore d'historique.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

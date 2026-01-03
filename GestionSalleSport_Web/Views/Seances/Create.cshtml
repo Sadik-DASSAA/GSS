@@ -1,0 +1,68 @@
+﻿@model GestionSalleSport_Web.Models.Seance
+@{
+    ViewData["Title"] = "Planifier une Séance";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">📅 Nouvelle Séance</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="IdActivite" class="form-label fw-bold">Activité</label>
+                        <select asp-for="IdActivite" class="form-control" asp-items="ViewBag.IdActivite"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="IdCoach" class="form-label fw-bold">Coach responsable</label>
+                        <select asp-for="IdCoach" class="form-control" asp-items="ViewBag.IdCoach"></select>
+                    </div>
+                </div>
+
+                <hr class="text-muted" />
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label asp-for="JourSemaine" class="form-label fw-bold">Jour</label>
+                        <select asp-for="JourSemaine" class="form-select">
+                            <option>Lundi</option>
+                            <option>Mardi</option>
+                            <option>Mercredi</option>
+                            <option>Jeudi</option>
+                            <option>Vendredi</option>
+                            <option>Samedi</option>
+                            <option>Dimanche</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="HeureDebut" class="form-label fw-bold">Heure Début</label>
+                        <input asp-for="HeureDebut" class="form-control" type="time" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="HeureFin" class="form-label fw-bold">Heure Fin</label>
+                        <input asp-for="HeureFin" class="form-control" type="time" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Salle" class="form-label">Salle</label>
+                        <input asp-for="Salle" class="form-control" placeholder="Ex: Salle A1" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="CapaciteMax" class="form-label">Capacité Max</label>
+                        <input asp-for="CapaciteMax" class="form-control" type="number" value="20" />
+                    </div>
+                </div>
+
+                <div class="text-end mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+                    <button type="submit" class="btn btn-info text-white px-4">Ajouter au planning</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿@model GestionSalleSport_Web.Models.Paiement
+@{
+    ViewData["Title"] = "Modifier Paiement";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0 border-top border-5 border-success">
+        <div class="card-body p-4">
+            <h3 class="text-success mb-4">💰 Correction Paiement #@Model.IdPaiement</h3>
+
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="IdPaiement" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdContrat" class="form-label fw-bold">Contrat associé</label>
+                    <select asp-for="IdContrat" class="form-control" asp-items="ViewBag.IdContrat"></select>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <label asp-for="Montant" class="form-label fw-bold text-success">Montant (DH)</label>
+                        <input asp-for="Montant" class="form-control fw-bold" />
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="MoyenPaiement" class="form-label fw-bold">Moyen</label>
+                        <select asp-for="MoyenPaiement" class="form-select">
+                            <option value="Espèces">Espèces</option>
+                            <option value="Carte Bancaire">Carte Bancaire</option>
+                            <option value="Virement">Virement</option>
+                            <option value="Chèque">Chèque</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="DatePaiement" class="form-label">Date du paiement</label>
+                    <input asp-for="DatePaiement" class="form-control" type="datetime-local" />
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success shadow-sm">Valider la correction</button>
+                    <a asp-action="Index" class="btn btn-light border">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

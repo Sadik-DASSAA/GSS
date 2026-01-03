@@ -1,0 +1,42 @@
+﻿@model GestionSalleSport_Web.Models.Reservation
+@{
+    ViewData["Title"] = "Détails Réservation";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">🎟️ Réservation #@Model.IdReservation</h4>
+        </div>
+        <div class="card-body p-4">
+            <dl class="row">
+                <dt class="col-sm-4">Adhérent</dt>
+                <dd class="col-sm-8 fw-bold">@Model.IdAdherentNavigation?.Nom @Model.IdAdherentNavigation?.Prenom</dd>
+
+                <dt class="col-sm-4">Activité</dt>
+                <dd class="col-sm-8">@Model.IdSeanceNavigation?.IdActiviteNavigation?.NomActivite</dd>
+
+                <dt class="col-sm-4">Horaire</dt>
+                <dd class="col-sm-8">
+                    @Model.IdSeanceNavigation?.JourSemaine à @Model.IdSeanceNavigation?.HeureDebut
+                </dd>
+
+                <dt class="col-sm-4">Statut</dt>
+                <dd class="col-sm-8">
+                    @if (Model.EstPresent)
+                    {
+                        <span class="badge bg-success">Présent</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">En attente</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Edit" asp-route-id="@Model.IdReservation" class="btn btn-warning">Gérer</a>
+            <a asp-action="Index" class="btn btn-outline-dark ms-2">Retour</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+﻿@model GestionSalleSport_Web.Models.Paiement
+@{
+    ViewData["Title"] = "Reçu de Paiement";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow border-0" style="width: 400px;">
+        <div class="card-header bg-success text-white text-center py-3">
+            <h4 class="mb-0">💰 REÇU DE PAIEMENT</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <h1 class="display-6 fw-bold text-dark">@Model.Montant.ToString("0.00") DH</h1>
+                <span class="badge bg-light text-dark border">Succès</span>
+            </div>
+
+            <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Date :</span>
+                    <strong>@(Model.DatePaiement.HasValue? Model.DatePaiement.Value.ToShortDateString() : "-")</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Moyen :</span>
+                    <strong>@Model.MoyenPaiement</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Contrat N° :</span>
+                    <strong>#@Model.IdContrat</strong>
+                </li>
+                <li class="list-group-item">
+                    <span class="text-muted">Client :</span><br />
+                    <strong>@Model.IdContratNavigation?.IdAdherentNavigation?.Nom @Model.IdContratNavigation?.IdAdherentNavigation?.Prenom</strong>
+                </li>
+            </ul>
+        </div>
+        <div class="card-footer text-center bg-white border-top-0 pb-4">
+            <button onclick="window.print()" class="btn btn-outline-success btn-sm w-100 mb-2">🖨️ Imprimer</button>
+            <a asp-action="Index" class="btn btn-link text-muted">Retour à l'historique</a>
+        </div>
+    </div>
+</div>

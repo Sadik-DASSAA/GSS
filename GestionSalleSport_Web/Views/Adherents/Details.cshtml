@@ -1,0 +1,46 @@
+﻿@model GestionSalleSport_Web.Models.Adherent
+@{
+    ViewData["Title"] = "Fiche Adhérent";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 overflow-hidden">
+        <div class="card-header bg-primary text-white p-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">👤 Fiche Adhérent : @Model.Nom @Model.Prenom</h3>
+                <span class="badge bg-white text-primary fs-6">ID: @Model.IdAdherent</span>
+            </div>
+        </div>
+        <div class="card-body p-5">
+            <div class="row">
+                <div class="col-md-6 border-end">
+                    <h5 class="text-primary mb-4">Informations Personnelles</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4 text-muted">Matricule</dt>
+                        <dd class="col-sm-8 fw-bold">@Model.Matricule</dd>
+
+                        <dt class="col-sm-4 text-muted">Sexe</dt>
+                        <dd class="col-sm-8">@(Model.Sexe == "M" ? "Homme" : "Femme")</dd>
+
+                        <dt class="col-sm-4 text-muted">Naissance</dt>
+                        <dd class="col-sm-8">@(Model.DateNaissance?.ToShortDateString() ?? "Non renseigné")</dd>
+
+                        <dt class="col-sm-4 text-muted">Inscription</dt>
+                        <dd class="col-sm-8">@Model.DateInscription.ToShortDateString()</dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6 ps-md-5">
+                    <h5 class="text-primary mb-4">Coordonnées</h5>
+                    <p class="mb-2"><strong>📞 Téléphone :</strong> <a href="tel:@Model.Telephone" class="text-decoration-none">@Model.Telephone</a></p>
+                    <p class="mb-2"><strong>📧 Email :</strong> <a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a></p>
+                    <p class="mb-2"><strong>🏠 Adresse :</strong> <br /> @Model.Adresse</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-light p-3 text-end">
+            <a asp-action="Edit" asp-route-id="@Model.IdAdherent" class="btn btn-warning">✏️ Modifier</a>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Retour à la liste</a>
+        </div>
+    </div>
+</div>

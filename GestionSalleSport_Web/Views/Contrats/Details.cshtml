@@ -1,0 +1,49 @@
+﻿@model GestionSalleSport_Web.Models.Contrat
+
+@{
+    ViewData["Title"] = "Détails du Contrat";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">📄 Détails du Contrat #@Model.IdContrat</h3>
+        </div>
+        <div class="card-body">
+            <dl class="row fs-5">
+                <dt class="col-sm-4 text-muted">Adhérent</dt>
+                <dd class="col-sm-8 fw-bold">@Model.IdAdherentNavigation?.Nom @Model.IdAdherentNavigation?.Prenom</dd>
+
+                <dt class="col-sm-4 text-muted">Abonnement</dt>
+                <dd class="col-sm-8 text-primary">@Model.IdTypeAbonnementNavigation?.Libelle</dd>
+
+                <dt class="col-sm-4 text-muted">Période</dt>
+                <dd class="col-sm-8">
+                    Du <strong>@Model.DateDebut.ToString("dd/MM/yyyy")</strong>
+                    au <strong>@Model.DateFinPrevue.ToString("dd/MM/yyyy")</strong>
+                </dd>
+
+                <dt class="col-sm-4 text-muted">Montant</dt>
+                <dd class="col-sm-8 text-success fw-bold">@Model.Montant.ToString("N2") DH</dd>
+
+                <dt class="col-sm-4 text-muted">État</dt>
+                <dd class="col-sm-8">
+                    @* ✅ CORRECTION ICI : On ajoute "== true" pour gérer le booléen nullable *@
+                    @if (Model.EstActif == true)
+                    {
+                        <span class="badge bg-success">ACTIF</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">INACTIF</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer text-center">
+            <a asp-action="Edit" asp-route-id="@Model.IdContrat" class="btn btn-warning">Modifier</a>
+            <a asp-action="Recu" asp-route-id="@Model.IdContrat" class="btn btn-dark">Imprimer Reçu</a>
+            <a asp-action="Index" class="btn btn-secondary">Retour</a>
+        </div>
+    </div>
+</div>

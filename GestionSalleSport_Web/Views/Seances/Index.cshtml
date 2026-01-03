@@ -1,0 +1,50 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Seance>
+@{
+    ViewData["Title"] = "Planning Global";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-info fw-bold">📅 Planning des Séances</h2>
+        <a asp-action="Create" class="btn btn-info text-white shadow-sm">➕ Ajouter une Séance</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-info">
+                <tr>
+                    <th>Activité</th>
+                    <th>Coach</th>
+                    <th>Jour & Heure</th>
+                    <th>Salle</th>
+                    <th>Capacité</th>
+                    <th class="text-end">Gérer</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.IdActiviteNavigation?.NomActivite</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle p-2 me-2">🧢</div>
+                                <div>@item.IdCoachNavigation?.Nom @item.IdCoachNavigation?.Prenom</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">@item.JourSemaine</span>
+                            <span class="ms-1">@item.HeureDebut - @item.HeureFin</span>
+                        </td>
+                        <td><span class="badge bg-secondary">@item.Salle</span></td>
+                        <td>@item.Reservations.Count / @item.CapaciteMax</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@item.IdSeance" class="btn btn-sm btn-warning">✏️</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdSeance" class="btn btn-sm btn-danger">🗑️</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

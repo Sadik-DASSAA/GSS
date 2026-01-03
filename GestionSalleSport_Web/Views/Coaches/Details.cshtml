@@ -1,0 +1,24 @@
+﻿@model GestionSalleSport_Web.Models.Coach
+@{
+    ViewData["Title"] = "Profil Coach";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow border-0" style="width: 500px;">
+        <div class="card-body text-center p-5">
+            <div class="bg-dark text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-3 shadow" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                @(Model.Prenom?.Substring(0, 1))
+            </div>
+            <h3 class="fw-bold">@Model.Nom @Model.Prenom</h3>
+            <span class="badge bg-info text-dark fs-6 mb-4">@Model.Specialite</span>
+
+            <div class="text-start bg-light p-4 rounded">
+                <p><strong>📞 Téléphone :</strong> @Model.Telephone</p>
+            </div>
+        </div>
+        <div class="card-footer bg-white text-center pb-4 border-0">
+            <a asp-action="Edit" asp-route-id="@Model.IdCoach" class="btn btn-dark px-4">Modifier</a>
+            <a asp-action="Index" class="btn btn-outline-dark px-4">Retour</a>
+        </div>
+    </div>
+</div>

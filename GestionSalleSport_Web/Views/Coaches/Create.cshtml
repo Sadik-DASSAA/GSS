@@ -1,0 +1,68 @@
+﻿@model GestionSalleSport_Web.Models.Coach
+@{
+    ViewData["Title"] = "Nouveau Coach";
+}
+
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h4>🏋️ Ajouter un Coach (Création de compte)</h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <small>ℹ️ La création d'un coach générera automatiquement un accès avec le mot de passe que vous définissez ci-dessous.</small>
+            </div>
+
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Nom" class="form-label fw-bold">Nom</label>
+                        <input asp-for="Nom" class="form-control" placeholder="Ex: Idrissi" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Prenom" class="form-label fw-bold">Prénom</label>
+                        <input asp-for="Prenom" class="form-control" placeholder="Ex: Samir" />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-bold">Email Professionnel (Login)</label>
+                    <div class="input-group">
+                        <input asp-for="Email" type="text" class="form-control" placeholder="ex: yassir.drissi" required />
+                        <span class="input-group-text bg-light fw-bold">@@gym.ma</span>
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                    <small class="text-muted">Saisissez uniquement la partie avant l'@@.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MotDePasseTemporaire" class="form-label fw-bold">Mot de passe de connexion</label>
+                    <div class="input-group">
+                        <span class="input-group-text">🔑</span>
+                        <input asp-for="MotDePasseTemporaire" type="password" class="form-control" placeholder="Choisissez un mot de passe..." required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Specialite" class="form-label">Spécialité</label>
+                        <input asp-for="Specialite" class="form-control" placeholder="Ex: Boxe, Yoga..." />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Telephone" class="form-label">Téléphone</label>
+                        <input asp-for="Telephone" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <a asp-action="Index" class="btn btn-outline-dark">Retour</a>
+                    <button type="submit" class="btn btn-dark">Enregistrer et Créer le compte</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

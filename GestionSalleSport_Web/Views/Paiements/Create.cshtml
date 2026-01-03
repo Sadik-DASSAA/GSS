@@ -1,0 +1,77 @@
+﻿@model GestionSalleSport_Web.Models.Paiement
+
+@{
+    ViewData["Title"] = "Enregistrement du Paiement";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h3 class="mb-0"><i class="bi bi-cash-stack"></i> Encaisser le Paiement</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="alert alert-light border shadow-sm mb-4">
+                        <h5 class="text-muted border-bottom pb-2">Récapitulatif</h5>
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold">Adhérent :</span>
+                            <span>@ViewBag.NomAdherent</span>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span class="fw-bold">Période :</span>
+                            <span>Du @(((DateTime)ViewBag.DateDeb).ToString("dd/MM/yyyy")) au @(((DateTime)ViewBag.DateFin).ToString("dd/MM/yyyy"))</span>
+                        </div>
+                    </div>
+
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" name="idAdherent" value="@ViewBag.IdAdherent" />
+                        <input type="hidden" name="idTypeAbo" value="@ViewBag.IdTypeAbo" />
+                        <input type="hidden" name="dateDeb" value="@(((DateTime)ViewBag.DateDeb).ToString("yyyy-MM-dd"))" />
+                        <input type="hidden" name="dateFin" value="@(((DateTime)ViewBag.DateFin).ToString("yyyy-MM-dd"))" />
+
+                        <div class="mb-4 text-center">
+                            <label asp-for="Montant" class="form-label text-muted text-uppercase fw-bold text-small">Montant à Payer</label>
+                            <div class="input-group justify-content-center">
+                                <input asp-for="Montant" class="form-control text-center fw-bold text-success display-4 border-0 bg-white" readonly />
+                                <span class="input-group-text bg-white border-0 fw-bold text-success fs-3">DH</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DatePaiement" class="form-label fw-bold">Date de règlement</label>
+                            <input asp-for="DatePaiement" type="datetime-local" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                            <span asp-validation-for="DatePaiement" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="MoyenPaiement" class="form-label fw-bold">Moyen de Paiement</label>
+                            <select asp-for="MoyenPaiement" class="form-select form-select-lg">
+                                <option value="Espèces">💵 Espèces</option>
+                                <option value="Chèque">bank Chèque</option>
+                                <option value="Virement">💳 Virement / Carte</option>
+                            </select>
+                            <span asp-validation-for="MoyenPaiement" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                <i class="bi bi-check-circle-fill"></i> Confirmer et Créer le Contrat
+                            </button>
+                            <a asp-controller="Contrats" asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

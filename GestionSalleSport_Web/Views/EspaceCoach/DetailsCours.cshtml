@@ -1,0 +1,105 @@
+﻿@model GestionSalleSport_Web.Models.Seance
+
+@{
+    ViewData["Title"] = "Feuille de présence";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid p-0">
+
+    <div class="d-flex align-items-center mb-4">
+        <a asp-action="Index" class="btn btn-outline-light me-3 rounded-circle" style="width: 40px; height: 40px; padding: 0; line-height: 38px;">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+            <h2 class="mb-0 text-white-50">@Model.IdActiviteNavigation?.NomActivite</h2>
+            <div class="d-flex align-items-center mt-1">
+                <span class="badge bg-primary me-2">@Model.JourSemaine</span>
+                <span class="text-white-50 small"><i class="bi bi-clock me-1"></i> @Model.HeureDebut.ToString(@"hh\:mm")</span>
+                <span class="text-white-50 small ms-3"><i class="bi bi-geo-alt me-1"></i> @Model.Salle</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 15px;">
+
+        <div class="card-header border-0 bg-transparent py-3 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 text-white">📋 Liste des participants</h4>
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                @Model.Reservations.Count inscrits
+            </span>
+        </div>
+
+        <div class="card-body p-0">
+            @if (Model.Reservations.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-people fs-1 text-white-50"></i>
+                    <p class="text-white-50 mt-3">Aucun adhérent n'est inscrit à cette séance pour le moment.</p>
+                </div>
+            }
+            else
+            {
+                <div class="list-group list-group-flush">
+                    @foreach (var resa in Model.Reservations)
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-center py-3 px-4"
+                             style="background: transparent; border-bottom: 1px solid rgba(255,255,255,0.1);">
+
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-secondary d-flex justify-content-center align-items-center me-3 text-white fw-bold"
+                                     style="width: 45px; height: 45px; font-size: 1.2rem;">
+                                    @resa.IdAdherentNavigation.Nom.Substring(0, 1)
+                                </div>
+                                <div>
+                                    <h5 class="mb-0 text-white">
+                                        @resa.IdAdherentNavigation.Nom.ToUpper() @resa.IdAdherentNavigation.Prenom
+                                    </h5>
+                                    <small class="text-success">
+                                        <i class="bi bi-check-circle-fill"></i> Inscrit le @resa.DateReservation.ToString("dd/MM")
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input presence-toggle" type="checkbox"
+                                       style="width: 3em; height: 1.5em; cursor: pointer;"
+                                       data-id="@resa.IdReservation"
+                                       @(resa.EstPresent ? "checked" : "")>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-transparent border-0 text-center py-3">
+            <small class="text-white-50">Les modifications sont enregistrées automatiquement.</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.presence-toggle').forEach(item => {
+        item.addEventListener('change', event => {
+            let idResa = event.target.getAttribute('data-id');
+
+            fetch('/EspaceCoach/TogglePresence', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'idReservation=' + idResa
+            })
+            .then(response => {
+                if(response.ok) {
+                    // Petit effet visuel optionnel (flash vert)
+                    event.target.closest('.list-group-item').style.backgroundColor = 'rgba(40, 167, 69, 0.1)';
+                    setTimeout(() => {
+                        event.target.closest('.list-group-item').style.backgroundColor = 'transparent';
+                    }, 500);
+                } else {
+                    alert("Erreur lors de l'enregistrement");
+                    event.target.checked = !event.target.checked; // Annuler l'action
+                }
+            });
+        });
+    });
+</script>

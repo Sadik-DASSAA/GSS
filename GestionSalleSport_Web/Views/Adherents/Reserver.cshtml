@@ -1,0 +1,123 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Seance>
+
+@{
+    ViewData["Title"] = "Réserver un cours";
+    Layout = "_Layout";
+    // CORRECTION ICI : On utilise le même nom que dans le contrôleur (AdherentId)
+    // On gère le cas où c'est null pour éviter le crash
+    int adherentId = ViewBag.AdherentId != null ? (int)ViewBag.AdherentId : 0;
+}
+
+<div class="container-fluid p-0">
+    <div class="card border-0 mb-5 shadow-sm" style="background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-radius: 15px;">
+        <div class="card-body p-4">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="text-white-50 mb-2 small text-uppercase fw-bold">Par Activité</label>
+                    <select name="activite" class="form-select bg-dark text-white border-secondary">
+                        <option value="">-- Toutes les activités --</option>
+                        <option value="Musculation">Musculation</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Cardio">Cardio</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="text-white-50 mb-2 small text-uppercase fw-bold">Par Coach</label>
+                    <select name="coach" class="form-select bg-dark text-white border-secondary" asp-items="ViewBag.Coachs">
+                        <option value="">-- Tous les coachs --</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">FILTRER <i class="bi bi-funnel-fill"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (TempData["Erreur"] != null)
+    {
+        <div class="alert alert-danger border-0 text-white" style="background-color: rgba(220, 53, 69, 0.8);">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Erreur"]
+        </div>
+    }
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success border-0 text-white" style="background-color: rgba(25, 135, 84, 0.8);">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Succes"]
+        </div>
+    }
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center text-white-50 py-5">
+                <h3>Aucun cours disponible pour ces critères.</h3>
+            </div>
+        }
+
+        @foreach (var item in Model)
+        {
+            // Vérification sécurisée
+            bool estInscrit = item.Reservations != null && item.Reservations.Any(r => r.IdAdherent == adherentId);
+            int placesPrises = item.Reservations != null ? item.Reservations.Count : 0;
+            int capacite = item.CapaciteMax > 0 ? item.CapaciteMax : 20;
+            int placesRestantes = capacite - placesPrises;
+
+            string dispoColor = placesRestantes < 5 ? "text-danger" : "text-success";
+
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 border-0 shadow-lg position-relative overflow-hidden"
+                     style="background: rgba(255,255,255,0.05); backdrop-filter: blur(5px); border-radius: 15px;">
+
+                    <div class="position-absolute start-0 top-0 bottom-0 bg-warning" style="width: 4px;"></div>
+
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-dark border border-secondary text-uppercase">@item.JourSemaine</span>
+                            <span class="badge bg-warning text-dark"><i class="bi bi-clock-fill"></i> @item.HeureDebut.ToString(@"hh\:mm")</span>
+                        </div>
+
+                        <h3 class="text-white fw-bold mb-1">@(item.IdActiviteNavigation?.NomActivite ?? "Activité")</h3>
+                        <p class="text-white-50 mb-3 small">
+                            <i class="bi bi-person-badge me-1"></i> Coach : @(item.IdCoachNavigation?.Nom ?? "Assigné")
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mb-2 small">
+                            <span class="text-white-50">Disponibilité</span>
+                            <span class="fw-bold @dispoColor">@placesRestantes places</span>
+                        </div>
+                        <div class="progress mb-4" style="height: 6px; background: rgba(255,255,255,0.1);">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: @((placesPrises * 100) / capacite)%"></div>
+                        </div>
+
+                        @if (estInscrit)
+                        {
+                            <button class="btn btn-secondary w-100 disabled mb-2" style="opacity: 0.7;">
+                                <i class="bi bi-check-circle-fill text-white me-2"></i> DÉJÀ INSCRIT
+                            </button>
+                            <form asp-action="AnnulerReservation" method="post">
+                                <input type="hidden" name="idSeance" value="@item.IdSeance" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm w-100 border-0">
+                                    Se désinscrire
+                                </button>
+                            </form>
+                        }
+                        else if (placesRestantes <= 0)
+                        {
+                            <button class="btn btn-outline-secondary w-100 disabled">COMPLET</button>
+                        }
+                        else
+                        {
+                            <form asp-action="ReserverCours" method="post">
+                                <input type="hidden" name="idSeance" value="@item.IdSeance" />
+                                <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm">
+                                    RÉSERVER <i class="bi bi-arrow-right-short"></i>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

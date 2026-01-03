@@ -1,0 +1,46 @@
+﻿@model GestionSalleSport_Web.Models.Reservation
+@{
+    ViewData["Title"] = "Modifier Réservation";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">🎟️ Gestion Réservation</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="IdReservation" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdAdherent" class="form-label fw-bold">Adhérent</label>
+                    <select asp-for="IdAdherent" class="form-control" asp-items="ViewBag.IdAdherent"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IdSeance" class="form-label fw-bold">Séance</label>
+                    <select asp-for="IdSeance" class="form-control" asp-items="ViewBag.IdSeance"></select>
+                </div>
+
+                <div class="row bg-light p-3 rounded mb-4 mx-1 align-items-center">
+                    <div class="col-md-7">
+                        <label asp-for="DateReservation" class="form-label mb-0">Date d'inscription</label>
+                        <input asp-for="DateReservation" class="form-control mt-1" />
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-check form-switch mt-3">
+                            <input class="form-check-input" type="checkbox" asp-for="EstPresent" />
+                            <label class="form-check-label fw-bold" asp-for="EstPresent">Présent ?</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning">Mettre à jour</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

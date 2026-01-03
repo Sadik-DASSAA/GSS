@@ -1,0 +1,38 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Seance>
+
+@{
+    ViewData["Title"] = "Mon Planning";
+}
+
+<div class="container mt-5">
+    <h2 class="text-primary">🧘 Mon Espace Coach</h2>
+    <hr />
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">@item.IdActiviteNavigation?.NomActivite</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>🕒</strong> @item.JourSemaine à @item.HeureDebut</p>
+                        <p><strong>📍</strong> Salle : @(item.Salle ?? "Principale")</p>
+                        <p><strong>👥</strong> Inscrits : @item.Reservations.Count / @item.CapaciteMax</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a asp-action="GestionPresence" asp-route-id="@item.IdSeance" class="btn btn-outline-primary w-100">
+                            Faire l'appel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">Aucun cours trouvé pour votre compte.</div>
+    }
+</div>

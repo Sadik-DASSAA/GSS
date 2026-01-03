@@ -1,0 +1,35 @@
+﻿@model GestionSalleSport_Web.Models.Activite
+@{
+    ViewData["Title"] = "Modifier Activité";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🏅 Modifier l'Activité</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="IdActivite" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NomActivite" class="form-label fw-bold">Nom de l'activité</label>
+                    <input asp-for="NomActivite" class="form-control" />
+                    <span asp-validation-for="NomActivite" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a asp-action="Index" class="btn btn-secondary me-2">Annuler</a>
+                    <button type="submit" class="btn btn-primary px-4">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

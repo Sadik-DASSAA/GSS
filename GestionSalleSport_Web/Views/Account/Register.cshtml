@@ -1,0 +1,83 @@
+﻿@model GestionSalleSport_Web.Models.Adherent
+
+@{
+    ViewData["Title"] = "Créer un compte";
+    // On utilise la même mise en page que le login
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="auth-card auth-card-lg">
+    <div class="text-center mb-4">
+        <h2 class="auth-title">Nouveau <span class="text-accent">Membre</span></h2>
+        <p class="text-white-50">Rejoignez la communauté GYM SPORT PRO</p>
+    </div>
+
+    @if (ViewBag.Erreur != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.Erreur</div>
+    }
+
+    <form asp-action="Register" id="registerForm">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Prénom</label>
+                <input asp-for="Prenom" class="form-control" placeholder="Ex: Karim" required />
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+                <label class="form-label">Nom</label>
+                <input asp-for="Nom" class="form-control" placeholder="Ex: Bennani" required />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nom d'utilisateur (Sera votre login)</label>
+            <div class="input-group">
+                <span class="input-group-text addon-sport"><i class="bi bi-envelope-fill"></i></span>
+                <input type="text" id="emailPrefix" class="form-control" placeholder="Ex: karim.b" required />
+                <span class="input-group-text addon-sport">@@gym.ma</span>
+            </div>
+            <input type="hidden" asp-for="Email" id="fullEmail" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mot de passe</label>
+            <div class="input-group">
+                <span class="input-group-text addon-sport"><i class="bi bi-key-fill"></i></span>
+                <input name="motDePasse" type="password" class="form-control" placeholder="••••••••" required />
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label class="form-label">Téléphone</label>
+                <div class="input-group">
+                    <span class="input-group-text addon-sport"><i class="bi bi-telephone-fill"></i></span>
+                    <input asp-for="Telephone" class="form-control" placeholder="06..." />
+                </div>
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+                <label class="form-label">Date de Naissance</label>
+                <input asp-for="DateNaissance" type="date" class="form-control" required />
+                <span asp-validation-for="DateNaissance" class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-sport btn-lg">
+                S'INSCRIRE MAINTENANT <i class="bi bi-rocket-takeoff-fill ms-2"></i>
+            </button>
+        </div>
+    </form>
+    <div class="text-center mt-4">
+        <p class="mb-0 text-white-50">Déjà membre ? <a href="/Account/Login" class="auth-link fw-bold">Se connecter ici</a></p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        var prefix = document.getElementById('emailPrefix').value;
+        var fullEmail = prefix + "@@gym.ma";
+        document.getElementById('fullEmail').value = fullEmail;
+    });
+</script>

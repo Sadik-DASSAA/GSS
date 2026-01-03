@@ -1,0 +1,57 @@
+﻿@model GestionSalleSport_Web.Models.TypesAbonnement
+
+@{
+    ViewData["Title"] = "Supprimer l'offre";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-danger text-white py-3 rounded-top-4 text-center">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-exclamation-octagon me-2"></i>Confirmation de suppression</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <p class="fs-5">Êtes-vous sûr de vouloir supprimer cette formule d'abonnement ?</p>
+                        <hr class="w-25 mx-auto">
+                    </div>
+
+                    <div class="bg-light p-4 rounded-3 mb-4 border">
+                        <div class="row mb-2">
+                            <div class="col-5 fw-bold text-muted text-uppercase small">Nom de l'offre</div>
+                            <div class="col-7 fw-bold text-dark fs-5">@Model.Libelle</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5 fw-bold text-muted text-uppercase small">Tarif</div>
+                            <div class="col-7 text-success fw-bold fs-5">@Model.PrixMensuel.ToString("N2") DH</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-5 fw-bold text-muted text-uppercase small">Engagement</div>
+                            <div class="col-7"><span class="badge bg-dark">@Model.NbMoisEngagement mois</span></div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning border-0 small mb-4">
+                        <i class="bi bi-info-triangle-fill me-2"></i>
+                        <strong>Important :</strong> La suppression échouera si des contrats d'adhérents sont actuellement liés à ce type d'abonnement.
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="IdTypeAbonnement" />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 fw-bold">
+                                <i class="bi bi-arrow-left"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-danger px-4 fw-bold shadow-sm">
+                                <i class="bi bi-trash me-1"></i> Supprimer définitivement
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

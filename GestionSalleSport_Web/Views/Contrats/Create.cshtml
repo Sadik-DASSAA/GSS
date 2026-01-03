@@ -1,0 +1,97 @@
+﻿@model GestionSalleSport_Web.Models.Contrat
+
+@{
+    ViewData["Title"] = "Nouveau Contrat";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">📝 Créer un Nouveau Contrat</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        @* 1. SÉLECTION DE L'ADHÉRENT *@
+                        <div class="mb-4">
+                            <label asp-for="IdAdherent" class="form-label fw-bold">Adhérent</label>
+                            <select asp-for="IdAdherent" class="form-control form-select-lg" asp-items="ViewBag.IdAdherent">
+                                <option value="" disabled selected>-- Sélectionner un adhérent --</option>
+                            </select>
+                        </div>
+
+                        @* 2. SÉLECTION DE L'OFFRE (Sans champ montant visible) *@
+                        <div class="mb-4">
+                            <label asp-for="IdTypeAbonnement" class="form-label fw-bold">Type d'Abonnement</label>
+                            <select asp-for="IdTypeAbonnement" id="selectTypeAbo" class="form-control form-select" asp-items="ViewBag.IdTypeAbonnement">
+                                <option value="" disabled selected>-- Choisir une offre --</option>
+                            </select>
+                            <small class="text-muted">Le montant sera calculé automatiquement à l'étape suivante.</small>
+                        </div>
+
+                        @* 3. LES DATES *@
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DateDebut" class="form-label fw-bold">Date de début</label>
+                                <input asp-for="DateDebut" id="dateDeb" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="DateDebut" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DateFinPrevue" class="form-label fw-bold">Date de fin prévue</label>
+                                @* Ce champ sera rempli automatiquement par le script *@
+                                <input asp-for="DateFinPrevue" id="dateFin" type="date" class="form-control" />
+                                <span asp-validation-for="DateFinPrevue" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">🚀 Valider et Passer au Paiement</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var selectAbo = document.getElementById("selectTypeAbo");
+            var dateDeb = document.getElementById("dateDeb");
+            var dateFin = document.getElementById("dateFin");
+
+            // Fonction pour calculer uniquement la date de fin (Plus de gestion de prix ici)
+            function updateDateFin() {
+                var typeId = selectAbo.value;
+                var startDate = new Date(dateDeb.value);
+
+                if (typeId) {
+                    fetch('/TypesAbonnements/GetDetails?id=' + typeId)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data && !isNaN(startDate.getTime())) {
+                                // On ajoute la durée (mois) à la date de début
+                                startDate.setMonth(startDate.getMonth() + data.duree);
+                                dateFin.value = startDate.toISOString().split('T')[0];
+                            }
+                        })
+                        .catch(error => console.error('Erreur:', error));
+                }
+            }
+
+            // Écouteurs d'événements
+            selectAbo.addEventListener("change", updateDateFin);
+            dateDeb.addEventListener("change", updateDateFin);
+        });
+    </script>
+}

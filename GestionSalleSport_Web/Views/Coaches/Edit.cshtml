@@ -1,0 +1,83 @@
+﻿@model GestionSalleSport_Web.Models.Coach
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Modifier mon profil";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>✏️ Modifier mon profil</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="IdCoach" />
+                <input type="hidden" asp-for="Email" />
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Nom" class="form-label fw-bold">Nom</label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Prenom" class="form-label fw-bold">Prénom</label>
+                        <input asp-for="Prenom" class="form-control" />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email (Login)</label>
+                    <input value="@Model.Email" class="form-control bg-light" disabled />
+                    <small class="text-muted">Pour changer votre email, contactez l'administrateur.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MotDePasseTemporaire" class="form-label fw-bold">Nouveau mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text">🔑</span>
+                        <input asp-for="MotDePasseTemporaire" type="password" class="form-control" placeholder="Laisser vide si inchangé" />
+                    </div>
+                    <small class="text-muted">Écrivez ici seulement si vous voulez changer votre mot de passe actuel.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Specialite" class="form-label">Spécialité</label>
+                    <input asp-for="Specialite" class="form-control" />
+                    <span asp-validation-for="Specialite" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Telephone" class="form-label">Téléphone</label>
+                    <input asp-for="Telephone" class="form-control" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    @{
+                        var role = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+                    }
+
+                    @if (role == "Coach")
+                    {
+                        <a asp-controller="Home" asp-action="CoachDashboard" class="btn btn-outline-secondary">
+                            ⬅️ Retour à mon espace
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                    }
+
+                    <button type="submit" class="btn btn-primary px-4">Enregistrer les modifications</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

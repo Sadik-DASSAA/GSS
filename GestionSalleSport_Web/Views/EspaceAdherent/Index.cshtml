@@ -1,0 +1,141 @@
+﻿@model GestionSalleSport_Web.Models.Adherent
+
+@{
+    ViewData["Title"] = "Mon Profil Sportif";
+    var contrat = ViewBag.Contrat as GestionSalleSport_Web.Models.Contrat;
+    var typeAbo = ViewBag.TypeAbo as string;
+}
+
+<div class="container mt-5">
+
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success shadow-sm border-0 border-start border-4 border-success">
+            ✅ @TempData["Succes"]
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-lg border-0 text-white rounded-4 overflow-hidden">
+                @{
+                    // Couleur dynamique selon l'abonnement
+                    var cardBg = "bg-dark"; // Par défaut
+                    if (typeAbo != null)
+                    {
+                        if (typeAbo.Contains("Annuel")) cardBg = "bg-gradient-gold";
+                        else if (typeAbo.Contains("Trimestriel")) cardBg = "bg-gradient-blue";
+                        else if (typeAbo.Contains("Mensuel")) cardBg = "bg-gradient-red";
+                    }
+                }
+                <div class="card-body p-4 @cardBg" style="min-height: 220px; position: relative;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="text-uppercase opacity-75 small fw-bold mb-0">Carte de Membre</h5>
+                            <h3 class="fw-bold">@Model.Prenom @Model.Nom</h3>
+                        </div>
+                        <div class="fs-1 opacity-25">🏋️‍♂️</div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p class="mb-0 small opacity-75 text-uppercase">Matricule</p>
+                        <p class="h5 fw-mono">@Model.Matricule</p>
+                    </div>
+
+                    <div style="position: absolute; bottom: 20px; right: 20px;">
+                        <span class="badge bg-white text-dark p-2 px-3 rounded-pill fw-bold">
+                            @(typeAbo ?? "SANS ABONNEMENT")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-white py-3 border-bottom-0">
+                    <h4 class="mb-0 fw-bold text-primary">📊 État de mon compte</h4>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h6 class="text-muted text-uppercase small fw-bold">Mes Informations</h6>
+                            <hr class="mt-1 mb-3">
+                            <p class="mb-2"><strong>📧 Email :</strong> <br> @Model.Email</p>
+                            <p class="mb-0"><strong>📞 Téléphone :</strong> <br> @(Model.Telephone ?? "Non renseigné")</p>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <h6 class="text-muted text-uppercase small fw-bold">Statut de l'Abonnement</h6>
+                            <hr class="mt-1 mb-3">
+
+                            @if (contrat != null)
+                            {
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="fw-bold">Validité</span>
+                                        <span class="text-success fw-bold">Actif</span>
+                                    </div>
+
+                                    @{
+                                        var joursRestants = (contrat.DateFinPrevue - DateTime.Now).Days;
+                                        var pourcentage = 100; // Logique simplifiée
+                                        if (typeAbo.Contains("Mensuel")) pourcentage = (joursRestants * 100) / 30;
+                                        else if (typeAbo.Contains("Annuel")) pourcentage = (joursRestants * 100) / 365;
+                                    }
+
+                                    <div class="progress mb-2" style="height: 10px;">
+                                        <div class="progress-bar bg-success" style="width: @(pourcentage)%"></div>
+                                    </div>
+                                    <small class="text-muted">Expire le : <strong>@contrat.DateFinPrevue.ToString("dd/MM/yyyy")</strong></small>
+                                    <br><small class="text-primary fw-bold">Il vous reste @joursRestants jours</small>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning border-0 shadow-sm rounded-3">
+                                    <p class="mb-0"><strong>⛔ Abonnement inactif</strong></p>
+                                    <small>Passez à l'accueil pour activer une formule (Mensuelle, Trimestrielle ou Annuelle).</small>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0 py-3 rounded-bottom-4">
+                    @if (contrat != null)
+                    {
+                        <a asp-action="Reserver" class="btn btn-primary px-4 shadow-sm fw-bold">
+                            📅 Réserver un cours
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary px-4 fw-bold" disabled>🚫 Réservation bloquée</button>
+                    }
+                    <a asp-action="Historique" class="btn btn-outline-dark px-4 ms-2 fw-bold">
+                        📜 Mon Historique
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Gradients personnalisés pour les cartes */
+    .bg-gradient-gold {
+        background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    }
+
+    .bg-gradient-blue {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    }
+
+    .bg-gradient-red {
+        background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    }
+
+    .fw-mono {
+        font-family: 'Courier New', Courier, monospace;
+    }
+</style>

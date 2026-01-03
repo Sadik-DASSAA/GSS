@@ -1,0 +1,25 @@
+﻿@model GestionSalleSport_Web.Models.Activite
+@{
+    ViewData["Title"] = "Détails Activité";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">🏅 Activité : @Model.NomActivite</h3>
+        </div>
+        <div class="card-body p-5">
+            <h5 class="text-muted mb-3">Description</h5>
+            <p class="lead">@Model.Description</p>
+
+            <hr class="my-4" />
+            <div class="alert alert-light border">
+                <strong>💡 Note :</strong> Cette activité est planifiée dans @Model.Seances.Count séances.
+            </div>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model.IdActivite" class="btn btn-primary">Modifier</a>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Retour</a>
+        </div>
+    </div>
+</div>

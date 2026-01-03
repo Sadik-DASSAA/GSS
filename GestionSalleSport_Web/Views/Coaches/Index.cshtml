@@ -1,0 +1,59 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Coach>
+@{
+    ViewData["Title"] = "Nos Coachs";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white-50 fw-bold">🧢 Équipe des Coachs</h2>
+        <a asp-action="Create" class="btn btn-dark shadow-sm">➕ Recruter un Coach</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th class="py-3 ps-4">Coach</th>
+                    <th>Spécialité</th>
+                    <th>Contact</th>
+                    <th class="text-center">Cours gérés</th>
+                    <th class="text-end pe-4">Gérer</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded-circle border d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-size: 1.2rem;">
+                                    @(item.Prenom?.Substring(0, 1))@(item.Nom?.Substring(0, 1))
+                                </div>
+                                <div>
+                                    <div class="fw-bold">@item.Nom @item.Prenom</div>
+                                    <small class="text-muted">ID: @item.IdCoach</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">@item.Specialite</span>
+                        </td>
+                        <td>
+                            <div>📞 @item.Telephone</div>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-light text-dark border">
+                                @(item.Seances?.Count ?? 0) Séances
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a asp-action="Edit" asp-route-id="@item.IdCoach" class="btn btn-sm btn-outline-primary">✏️</a>
+                            <a asp-action="Details" asp-route-id="@item.IdCoach" class="btn btn-sm btn-outline-info">ℹ️</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdCoach" class="btn btn-sm btn-outline-danger">🗑️</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,277 @@
+/* ==========================================================================
+   THÈME GLOBAL "GYM SPORT PRO" - DARK EDITION
+   ========================================================================== */
+
+:root {
+    --primary-blue: #0a2351;
+    --secondary-blue: #0d6efd;
+    --accent-orange: #ff5722;
+    --dark-overlay: rgba(10, 14, 23, 0.85);
+    --glass-dark: rgba(20, 25, 40, 0.85); /* Fond des conteneurs internes */
+    --text-light: #e0e0e0;
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================================================
+   CORPS DE PAGE
+   ========================================================================== */
+body {
+    /* Image de fond sportive */
+    background: linear-gradient(var(--dark-overlay), var(--dark-overlay)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 60px;
+}
+
+/* Le conteneur principal devient sombre et transparent */
+.container main {
+    background-color: var(--glass-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin-top: 30px;
+    backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   TYPOGRAPHIE
+   ========================================================================== */
+h1, h2, h3, h4, h5 {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    border-left: 5px solid var(--accent-orange);
+    padding-left: 15px;
+}
+
+a {
+    color: var(--secondary-blue);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    a:hover {
+        color: var(--accent-orange);
+    }
+
+/* ==========================================================================
+   TABLEAUX MODERNES (LISTES)
+   ========================================================================== */
+.table {
+    color: var(--text-light);
+    vertical-align: middle;
+}
+
+    .table thead th {
+        background-color: rgba(255,255,255,0.05);
+        color: var(--accent-orange);
+        border-bottom: 2px solid var(--accent-orange);
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        padding: 15px;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+        .table tbody tr:hover {
+            background-color: rgba(255,255,255,0.05);
+            transform: scale(1.01);
+        }
+
+    .table td {
+        padding: 15px;
+        border: none;
+    }
+
+/* ==========================================================================
+   CARTES STATISTIQUES (WIDGETS)
+   ========================================================================== */
+.stat-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-orange);
+    }
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-orange);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+}
+
+/* ==========================================================================
+   BADGES & BOUTONS
+   ========================================================================== */
+.badge-custom {
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.bg-confirm {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.bg-cancel {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--secondary-blue), var(--primary-blue));
+    border: none;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+}
+
+    .btn-primary:hover {
+        box-shadow: 0 6px 20px rgba(13, 110, 253, 0.6);
+        transform: translateY(-2px);
+    }
+
+/* ==========================================================================
+   LAYOUT NAVBAR
+   ========================================================================== */
+.navbar-custom {
+    background: rgba(10, 14, 23, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer {
+    background-color: rgba(10, 14, 23, 0.95);
+    color: rgba(255,255,255,0.5);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+/* ==========================================================================
+   SIDEBAR DASHBOARD STYLE
+   ========================================================================== */
+
+#wrapper {
+    overflow-x: hidden;
+    display: flex;
+}
+
+/* --- La barre latérale --- */
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 260px;
+    margin-left: -260px; /* Caché par défaut sur mobile */
+    position: fixed;
+    z-index: 1000;
+    transition: margin .25s ease-out;
+    background: linear-gradient(180deg, var(--primary-blue) 0%, #051025 100%);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+/* --- Le contenu principal --- */
+#page-content-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    transition: margin .25s ease-out;
+}
+
+/* --- Comportement Desktop (Écrans larges) --- */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0; /* Toujours visible sur PC */
+    }
+
+    #page-content-wrapper {
+        margin-left: 260px; /* On pousse le contenu à droite */
+    }
+    /* Classe pour cacher la sidebar si besoin */
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -260px;
+    }
+
+    #wrapper.toggled #page-content-wrapper {
+        margin-left: 0;
+    }
+}
+
+/* --- Comportement Mobile --- */
+@media (max-width: 767px) {
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+    /* Visible quand toggled */
+}
+
+/* --- Style des liens de la Sidebar --- */
+.sidebar-heading {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    background: rgba(0,0,0,0.2);
+    margin-bottom: 1rem;
+}
+
+.list-group-item {
+    background-color: transparent;
+    color: rgba(255,255,255,0.7);
+    border: none;
+    padding: 15px 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+    .list-group-item:hover {
+        background-color: rgba(255,255,255,0.05);
+        color: white;
+        padding-left: 30px; /* Petit effet de glissement */
+        color: var(--accent-orange);
+    }
+
+    .list-group-item.active-link {
+        color: white;
+        background-color: rgba(255, 87, 34, 0.1);
+        border-left: 4px solid var(--accent-orange);
+    }
+
+/* Ajustement du container principal pour qu'il ne soit pas collé */
+.container-fluid.main-area {
+    padding: 30px;
+}

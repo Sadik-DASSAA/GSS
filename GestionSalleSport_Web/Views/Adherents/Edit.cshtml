@@ -1,0 +1,87 @@
+﻿@model GestionSalleSport_Web.Models.Adherent
+@{ ViewData["Title"] = "Modifier Adhérent"; }
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="mb-0">✏️ Modifier l'Adhérent : @Model.Nom @Model.Prenom</h3>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="IdAdherent" />
+                <input type="hidden" asp-for="DateInscription" />
+
+                <div class="row">
+                    <div class="col-md-6 border-end">
+                        <h5 class="text-primary mb-3">Informations Personnelles</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label asp-for="Nom" class="form-label fw-bold">Nom</label>
+                                <input asp-for="Nom" class="form-control" />
+                                <span asp-validation-for="Nom" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="Prenom" class="form-label fw-bold">Prénom</label>
+                                <input asp-for="Prenom" class="form-control" />
+                                <span asp-validation-for="Prenom" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Matricule" class="form-label">Matricule</label>
+                            <input asp-for="Matricule" class="form-control bg-light" />
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label asp-for="Sexe" class="form-label">Sexe</label>
+                                <select asp-for="Sexe" class="form-select">
+                                    <option value="M">Homme</option>
+                                    <option value="F">Femme</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="DateNaissance" class="form-label">Date de Naissance</label>
+                                <input asp-for="DateNaissance" class="form-control" type="date" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 ps-md-4">
+                        <h5 class="text-primary mb-3">Coordonnées</h5>
+
+                        <div class="mb-3">
+                            <label asp-for="Telephone" class="form-label fw-bold">Téléphone</label>
+                            <div class="input-group">
+                                <span class="input-group-text">📞</span>
+                                <input asp-for="Telephone" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Telephone" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text">Q</span>
+                                <input asp-for="Email" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Adresse" class="form-label">Adresse</label>
+                            <textarea asp-for="Adresse" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-light border me-2">Annuler</a>
+                    <button type="submit" class="btn btn-warning px-4">💾 Enregistrer les modifications</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

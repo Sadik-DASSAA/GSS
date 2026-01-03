@@ -1,0 +1,116 @@
+﻿@model GestionSalleSport_Web.Models.Contrat
+
+@{
+    ViewData["Title"] = "Modifier le Contrat";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning text-dark text-center py-3">
+                    <h3 class="mb-0">✏️ Modifier le Contrat #@Model.IdContrat</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="IdContrat" />
+                        <input type="hidden" asp-for="IdAdherent" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Adhérent</label>
+                            @* On affiche le nom mais on ne le modifie pas *@
+                            <input type="text" class="form-control bg-light" value="@ViewBag.NomAdherent" readonly />
+                        </div>
+
+                        @* 1. SÉLECTION DE L'ABONNEMENT *@
+                        <div class="mb-3">
+                            <label asp-for="IdTypeAbonnement" class="form-label fw-bold">Type d'abonnement</label>
+                            <select asp-for="IdTypeAbonnement" id="selectTypeAbo" class="form-control form-select" asp-items="ViewBag.IdTypeAbonnement"></select>
+                            <span asp-validation-for="IdTypeAbonnement" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            @* 2. DATE DE DÉBUT *@
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="DateDebut" class="form-label fw-bold">Date de Début</label>
+                                <input asp-for="DateDebut" id="dateDeb" type="date" class="form-control" />
+                                <span asp-validation-for="DateDebut" class="text-danger"></span>
+                            </div>
+
+                            @* 3. DATE DE FIN (Calcul automatique) *@
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="DateFinPrevue" class="form-label fw-bold">Date de Fin</label>
+                                <input asp-for="DateFinPrevue" id="dateFin" type="date" class="form-control" />
+                                <span asp-validation-for="DateFinPrevue" class="text-danger"></span>
+                            </div>
+
+                            @* 4. MONTANT (Mise à jour automatique) *@
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Montant" class="form-label fw-bold text-success">Montant (DH)</label>
+                                <input asp-for="Montant" id="inputMontant" type="text" class="form-control fw-bold" />
+                                <span asp-validation-for="Montant" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        @* 5. ÉTAT DU CONTRAT - CORRECTION DE L'ERREUR *@
+                        <div class="mb-3 form-check form-switch p-3 bg-light rounded border">
+                            @* On utilise une checkbox manuelle pour contourner l'erreur de type Nullable *@
+                            <input class="form-check-input ms-0 me-2" type="checkbox" id="EstActif" name="EstActif" value="true" @(Model.EstActif == true ? "checked" : "") />
+                            @* Input caché nécessaire pour envoyer "false" si la case est décochée *@
+                            <input name="EstActif" type="hidden" value="false" />
+
+                            <label class="form-check-label fw-bold" for="EstActif">Le contrat est-il actif ?</label>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">💾 Enregistrer les modifications</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var selectAbo = document.getElementById("selectTypeAbo");
+            var inputMontant = document.getElementById("inputMontant");
+            var dateDeb = document.getElementById("dateDeb");
+            var dateFin = document.getElementById("dateFin");
+
+            function updateContractInfo() {
+                var typeId = selectAbo.value;
+                var startDate = new Date(dateDeb.value);
+
+                if (typeId) {
+                    fetch('/TypesAbonnements/GetDetails?id=' + typeId)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data) {
+                                // Mise à jour montant avec virgule pour affichage français
+                                inputMontant.value = data.totalAffiche.toFixed(2).replace('.', ',');
+
+                                // Mise à jour date fin
+                                if (!isNaN(startDate.getTime())) {
+                                    startDate.setMonth(startDate.getMonth() + data.duree);
+                                    dateFin.value = startDate.toISOString().split('T')[0];
+                                }
+                            }
+                        })
+                        .catch(error => console.error('Erreur:', error));
+                }
+            }
+
+            selectAbo.addEventListener("change", updateContractInfo);
+            dateDeb.addEventListener("change", updateContractInfo);
+        });
+    </script>
+}

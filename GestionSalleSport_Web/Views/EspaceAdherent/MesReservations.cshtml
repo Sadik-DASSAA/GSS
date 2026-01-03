@@ -1,0 +1,77 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Mes Réservations";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">🎟️ Mes Réservations</h2>
+        <a asp-action="Planning" class="btn btn-success">
+            📅 Réserver un nouveau cours
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info shadow-sm">
+            <h4>Vous n'avez aucune réservation pour le moment.</h4>
+            <p>Consultez le planning pour vous inscrire à une séance !</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th scope="col">Activité</th>
+                        <th scope="col">Date & Heure</th>
+                        <th scope="col">Salle</th>
+                        <th scope="col">Coach</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-bold text-primary">
+                                    @item.IdSeanceNavigation?.IdActiviteNavigation?.NomActivite
+                                </span>
+                            </td>
+                            <td>
+                                @item.IdSeanceNavigation?.JourSemaine <br />
+                                <small class="text-muted">@item.IdSeanceNavigation?.HeureDebut</small>
+                            </td>
+                            <td>@(item.IdSeanceNavigation?.Salle ?? "Principale")</td>
+                            <td>@(item.IdSeanceNavigation?.IdCoachNavigation?.Nom ?? "À définir")</td>
+                            <td>
+                                @if (item.EstPresent)
+                                {
+                                    <span class="badge bg-success">Présence Validée ✅</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Inscrit ⏳</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (!item.EstPresent)
+                                {
+                                    <a asp-action="Annuler" asp-route-idReservation="@item.IdReservation"
+                                       class="btn btn-outline-danger btn-sm"
+                                       onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+                                        ❌ Annuler
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Reservation>
+@{
+    ViewData["Title"] = "Toutes les Réservations";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-warning text-dark fw-bold">🎟️ Liste des Réservations</h2>
+        <a asp-action="Create" class="btn btn-warning shadow-sm">➕ Inscrire un membre</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Adhérent</th>
+                    <th>Séance</th>
+                    <th>Date d'ajout</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.IdAdherentNavigation?.Nom @item.IdAdherentNavigation?.Prenom</td>
+                        <td>
+                            @item.IdSeanceNavigation?.IdActiviteNavigation?.NomActivite
+                            <br /><small class="text-muted">@item.IdSeanceNavigation?.JourSemaine à @item.IdSeanceNavigation?.HeureDebut</small>
+                        </td>
+                        <td>@item.DateReservation.ToShortDateString()</td>
+                        <td>
+                            @if (item.EstPresent)
+                            {
+                                <span class="badge bg-success">✅ Présent</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">⏳ En attente</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@item.IdReservation" class="btn btn-sm btn-light border">Modifier</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdReservation" class="btn btn-sm btn-danger">Annuler</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

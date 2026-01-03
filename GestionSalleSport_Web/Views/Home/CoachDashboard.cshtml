@@ -1,0 +1,42 @@
+﻿@model GestionSalleSport_Web.Models.Coach
+
+@{
+    ViewData["Title"] = "Espace Coach";
+}
+
+<div class="container mt-5">
+    <div class="alert alert-primary shadow-sm">
+        <h1 class="display-6">🧢 Bonjour, Coach @Model.Prenom !</h1>
+        <p class="lead">Bienvenue dans votre espace personnel.</p>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow hover-effect h-100">
+                <div class="card-body text-center p-5">
+                    <div class="fs-1 mb-3">📅</div>
+                    <h3>Mes Séances</h3>
+                    <p class="text-muted">Consultez votre planning et faites l'appel.</p>
+
+                    <a asp-controller="EspaceCoach" asp-action="Index" class="btn btn-primary">
+                        Voir mon planning
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow hover-effect h-100">
+                <div class="card-body text-center p-5">
+                    <div class="fs-1 mb-3">👤</div>
+                    <h3>Mon Profil</h3>
+                    <p class="text-muted">Mettez à jour vos coordonnées.</p>
+
+                    <a asp-controller="Coaches" asp-action="Edit" asp-route-id="@Model.IdCoach" class="btn btn-outline-dark">
+                        Modifier mon profil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

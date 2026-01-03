@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GYM SPORT PRO</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Couleurs du thème */
+            --accent-color: #ff5722; /* Orange vif sportif */
+            --dark-bg: #0a0e17;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* IMAGE D'ARRIÈRE-PLAN SPORTIVE */
+            /* Vous pouvez changer l'URL par une autre image si vous le souhaitez */
+            background: linear-gradient(rgba(10, 14, 23, 0.8), rgba(10, 14, 23, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Effet "Verre dépoli" (Glassmorphism) pour la carte */
+        .auth-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px; /* Largeur max pour le Login */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            color: white;
+        }
+
+        /* Pour le registre, on autorise une carte plus large */
+        .auth-card-lg {
+            max-width: 600px;
+        }
+
+        .auth-title {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        /* Style des champs de saisie */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(0,0,0,0.3) !important;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white !important;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+            .form-control:focus {
+                background-color: rgba(0,0,0,0.5) !important;
+                border-color: var(--accent-color);
+                box-shadow: 0 0 0 0.25rem rgba(255, 87, 34, 0.25);
+            }
+        /* Couleur du placeholder */
+        ::placeholder {
+            color: rgba(255,255,255,0.4) !important;
+        }
+        /* Couleur de l'icône calendrier */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* Style du groupe input pour l'email (gym.ma ) */
+        .input-group-text.addon-sport {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Boutons */
+        .btn-sport {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+            .btn-sport:hover {
+                background-color: #e64a19;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4);
+            }
+
+        /* Liens */
+        .auth-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .auth-link:hover {
+                color: var(--accent-color);
+            }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.9);
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    @RenderBody()
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

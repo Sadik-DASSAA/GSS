@@ -1,0 +1,93 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.TypesAbonnement>
+
+@{
+    ViewData["Title"] = "Gestion des Offres";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark"><i class="bi bi-tags-fill me-2"></i>Nos Types d'Abonnement</h2>
+            <p class="text-muted">Configurez les formules disponibles pour vos adhérents.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary shadow-sm px-4 fw-bold">
+            <span class="fs-5 me-1">+</span> Créer une Offre
+        </a>
+    </div>
+
+    @if (TempData["Succes"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+            @TempData["Succes"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow border-0 rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-uppercase">
+                    <tr style="font-size: 0.85rem;">
+                        <th class="ps-4 py-3">Formule</th>
+                        <th class="py-3">Tarif Mensuel</th>
+                        <th class="py-3">Engagement</th>
+                        <th class="text-end pe-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <span class="fw-bold text-dark fs-5">@item.Libelle</span>
+                            </td>
+                            <td>
+                                <span class="text-success fw-bold fs-5">@item.PrixMensuel.ToString("N2") DH</span>
+                            </td>
+                            <td>
+                                @{
+                                    var badgeClass = "bg-secondary";
+                                    if (item.NbMoisEngagement >= 12) badgeClass = "bg-warning text-dark"; // Annuel
+                                    else if (item.NbMoisEngagement >= 3) badgeClass = "bg-info text-dark"; // Trimestriel
+                                    else badgeClass = "bg-primary"; // Mensuel
+                                }
+                                <span class="badge @badgeClass px-3 py-2 rounded-pill">
+                                    <i class="bi bi-calendar-check me-1"></i> @item.NbMoisEngagement mois
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group shadow-sm border rounded">
+                                    <a asp-action="Edit" asp-route-id="@item.IdTypeAbonnement" class="btn btn-white text-primary" title="Modifier">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.IdTypeAbonnement" class="btn btn-white text-dark" title="Détails">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.IdTypeAbonnement" class="btn btn-white text-danger" title="Supprimer">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Style pour les boutons du groupe */
+    .btn-group .btn-white {
+        background-color: white;
+        border: none;
+    }
+
+        .btn-group .btn-white:hover {
+            background-color: #f8f9fa;
+        }
+
+    .table tbody tr {
+        transition: background-color 0.2s ease-in-out;
+    }
+</style>

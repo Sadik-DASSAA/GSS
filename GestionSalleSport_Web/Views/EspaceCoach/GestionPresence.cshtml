@@ -1,0 +1,48 @@
+﻿@model GestionSalleSport_Web.Models.Seance
+
+@{
+    ViewData["Title"] = "Appel";
+}
+
+<div class="container mt-5">
+    <h3>📋 Feuille de présence : @Model.IdActiviteNavigation?.NomActivite</h3>
+    <p>@Model.JourSemaine à @Model.HeureDebut</p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Adhérent</th>
+                <th>État</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var resa in Model.Reservations)
+            {
+                <tr>
+                    <td>@resa.IdAdherentNavigation?.Nom @resa.IdAdherentNavigation?.Prenom</td>
+                    <td>
+                        @if (resa.EstPresent)
+                        {
+                            <span class="badge bg-success">Présent</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-secondary">Absent</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="MarquerPresent"
+                           asp-route-idReservation="@resa.IdReservation"
+                           asp-route-idSeance="@Model.IdSeance"
+                           class="btn btn-sm @(resa.EstPresent ? "btn-danger" : "btn-success")">
+                            @(resa.EstPresent ? "Marquer Absent" : "Valider Présence")
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="MonPlanning" class="btn btn-secondary">Retour</a>
+</div>

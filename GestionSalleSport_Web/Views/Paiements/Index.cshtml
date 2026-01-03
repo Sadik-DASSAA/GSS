@@ -1,0 +1,62 @@
+﻿@model IEnumerable<GestionSalleSport_Web.Models.Paiement>
+@{
+    ViewData["Title"] = "Historique Paiements";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-success fw-bold">💰 Historique des Paiements</h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm">➕ Encaisser un paiement</a>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-success text-white">
+                    <tr>
+                        <th class="py-3 ps-4">Date & Heure</th>
+                        <th>Adhérent (Contrat)</th>
+                        <th>Montant</th>
+                        <th>Moyen de Paiement</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">
+                                🗓️ @(item.DatePaiement.HasValue? item.DatePaiement.Value.ToShortDateString() : "Date inconnue")
+                            </td>
+                            <td>
+                                @if (item.IdContratNavigation?.IdAdherentNavigation != null)
+                                {
+                                    <span>@item.IdContratNavigation.IdAdherentNavigation.Nom @item.IdContratNavigation.IdAdherentNavigation.Prenom</span>
+                                    <br />
+
+                                    <small class="text-muted">Contrat #@item.IdContrat</small>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Contrat #@item.IdContrat</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-success border border-success fs-6">
+                                    + @item.Montant.ToString("N2") DH
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">@item.MoyenPaiement</span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Details" asp-route-id="@item.IdPaiement" class="btn btn-sm btn-light border" title="Reçu">🧾 Reçu</a>
+                                <a asp-action="Delete" asp-route-id="@item.IdPaiement" class="btn btn-sm btn-danger text-white ms-1" title="Supprimer">✖</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

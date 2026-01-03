@@ -1,0 +1,207 @@
+﻿@{
+    ViewData["Title"] = "Tableau de Bord";
+    var contratsExpirants = ViewBag.AlerteExpiration as List<GestionSalleSport_Web.Models.Contrat>;
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white-50">👋 Bonjour, Admin</h2>
+            <p class="text-white-50">Voici l'analyse de votre salle pour ce mois-ci.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-light text-dark border px-3 py-2 align-self-center">
+                📅 @DateTime.Now.ToLongDateString()
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-primary h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 text-uppercase fw-bold" style="font-size: 0.8rem;">Adhérents Totaux</p>
+                            <h3 class="fw-bold text-primary mb-0">@(ViewBag.TotalAdherents ?? "--")</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">👥</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-success h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 text-uppercase fw-bold" style="font-size: 0.8rem;">CA (Mois en cours)</p>
+                            <h3 class="fw-bold text-success mb-0">@(ViewBag.ChiffreAffaires ?? "--") <small class="fs-6">DH</small></h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded-circle text-success">💰</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-info h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 text-uppercase fw-bold" style="font-size: 0.8rem;">Séances Aujourd'hui</p>
+                            <h3 class="fw-bold text-info mb-0">@(ViewBag.SeancesAujourdhui ?? "--")</h3>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-3 rounded-circle text-info">🧘‍♀️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-4 border-warning h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1 text-uppercase fw-bold" style="font-size: 0.8rem;">À Renouveler (J-30)</p>
+                            <h3 class="fw-bold text-warning mb-0">@(contratsExpirants?.Count ?? 0)</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-circle text-warning">⚠️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="mb-0 fw-bold text-primary">📊 Répartition des Revenus</h5>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                    <div style="width: 100%; max-width: 300px;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-danger">⚠️ Fins de contrats imminentes</h5>
+                    <a asp-controller="Contrats" asp-action="Index" class="btn btn-sm btn-outline-secondary">Tout voir</a>
+                </div>
+                <div class="card-body p-0">
+                    @if (contratsExpirants != null && contratsExpirants.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="ps-4">Adhérent</th>
+                                        <th>Date Fin</th>
+                                        <th>Jours</th>
+                                        <th class="text-end pe-4">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in contratsExpirants)
+                                    {
+                                        var joursRestants = (item.DateFinPrevue - DateTime.Now).Days;
+                                        <tr>
+                                            <td class="ps-4">
+                                                <span class="fw-bold">@item.IdAdherentNavigation?.Nom @item.IdAdherentNavigation?.Prenom</span>
+                                            </td>
+                                            <td class="text-danger fw-bold">@item.DateFinPrevue.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                <span class="badge @(joursRestants < 7 ? "bg-danger" : "bg-warning text-dark")">
+                                                    @(joursRestants < 0 ? "Expiré" : "J-" + joursRestants)
+                                                </span>
+                                            </td>
+                                            <td class="text-end pe-4">
+                                                <a asp-controller="Contrats" asp-action="Edit" asp-route-id="@item.IdContrat" class="btn btn-sm btn-success">🔄</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div class="fs-1">✅</div>
+                            <p class="text-muted mt-2">Aucun renouvellement nécessaire.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 fw-bold">⚡ Raccourcis de Gestion</h5>
+                    <a asp-controller="TypesAbonnements" asp-action="Index" class="btn btn-outline-warning flex-fill p-3 shadow-sm hover-effect">
+                        <span class="fs-5 me-2">🏷️</span> Gérer les Offres
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-3">
+                        <a asp-controller="Adherents" asp-action="Create" class="btn btn-outline-primary flex-fill p-3 shadow-sm hover-effect">👤 Nouvel Adhérent</a>
+                        <a asp-controller="Contrats" asp-action="Create" class="btn btn-outline-success flex-fill p-3 shadow-sm hover-effect">📝 Nouvel Abonnement</a>
+                        <a asp-controller="Seances" asp-action="Create" class="btn btn-outline-info flex-fill p-3 shadow-sm hover-effect">📅 Planifier Séance</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-effect:hover {
+        transform: translateY(-3px);
+        transition: all 0.2s ease-in-out;
+        background-color: #f8f9fa;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var ctx = document.getElementById('revenueChart').getContext('2d');
+
+        // Données injectées depuis le ViewBag
+        var labels = @Html.Raw(Json.Serialize(ViewBag.ChartLabels));
+        var data = @Html.Raw(Json.Serialize(ViewBag.ChartData));
+
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenus (DH)',
+                    data: data,
+                    backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'],
+                    hoverOffset: 10,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, padding: 20 }
+                    }
+                }
+            }
+        });
+    });
+</script>

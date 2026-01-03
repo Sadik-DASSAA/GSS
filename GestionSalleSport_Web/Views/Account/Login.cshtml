@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Connexion";
+    // On utilise notre nouvelle mise en page spéciale
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="auth-card">
+    <div class="text-center mb-4">
+        <h1 style="font-size: 3rem;">🏋️‍♂️</h1>
+        <h2 class="auth-title">Espace <span class="text-accent">Connexion</span></h2>
+        <p class="text-white-50">Accédez à votre dashboard GYM SPORT PRO</p>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger text-center"><i class="bi bi-exclamation-triangle-fill me-2"></i>@ViewBag.Error</div>
+    }
+
+    <form asp-action="Login" method="post" id="loginForm">
+
+        <div class="mb-4">
+            <label class="form-label">Identifiant</label>
+            <div class="input-group">
+                <span class="input-group-text addon-sport"><i class="bi bi-person-fill"></i></span>
+                <input type="text" id="emailPrefix" class="form-control" placeholder="Votre nom d'utilisateur" required />
+
+                <span class="input-group-text addon-sport">@@gym.ma</span>
+            </div>
+            <input type="hidden" name="email" id="fullEmail" />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Mot de passe</label>
+            <div class="input-group">
+                <span class="input-group-text addon-sport"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required />
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-sport btn-lg">
+                SE CONNECTER <i class="bi bi-box-arrow-in-right ms-2"></i>
+            </button>
+        </div>
+
+        <div class="text-center mt-4">
+            <p class="mb-0 text-white-50">Pas encore membre ? <a asp-action="Register" class="auth-link fw-bold">Créer un compte</a></p>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        var prefix = document.getElementById('emailPrefix').value;
+        var fullEmail = prefix + "@@gym.ma";
+        document.getElementById('fullEmail').value = fullEmail;
+    });
+</script>
